@@ -2,13 +2,13 @@ package jpabook.bubbles.controller;
 
 import jpabook.bubbles.entity.dto.LeafCreateDto;
 import jpabook.bubbles.entity.dto.RootCreateDTO;
+import jpabook.bubbles.entity.dto.RootGetDto;
 import jpabook.bubbles.entity.dto.StemCreateDTO;
 import jpabook.bubbles.service.BubbleService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/bubble")
@@ -17,6 +17,7 @@ public class BubbleController {
 
     private final BubbleService bubbleService;
 
+    // CREATE
     @PostMapping("/root")
     public Long addRoot(@RequestBody RootCreateDTO rootCreateDTO) {
         return bubbleService.createRoot(rootCreateDTO);
@@ -31,5 +32,12 @@ public class BubbleController {
     public Long addLeaf(@RequestBody LeafCreateDto leafCreateDto) {
         return bubbleService.createLeaf(leafCreateDto);
     }
-
+    
+    // READ
+    @GetMapping("/root")
+    public List<RootGetDto> getRoots(){
+        // User 테넌시를 바탕으로 루트 목록 반환
+        String userId = "string";
+        return bubbleService.getRoots(userId);
+    }
 }

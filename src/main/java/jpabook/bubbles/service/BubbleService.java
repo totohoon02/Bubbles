@@ -7,6 +7,7 @@ import jpabook.bubbles.entity.Root;
 import jpabook.bubbles.entity.Stem;
 import jpabook.bubbles.entity.dto.LeafCreateDto;
 import jpabook.bubbles.entity.dto.RootCreateDTO;
+import jpabook.bubbles.entity.dto.RootGetDto;
 import jpabook.bubbles.entity.dto.StemCreateDTO;
 import jpabook.bubbles.repository.LeafRepository;
 import jpabook.bubbles.repository.RootRepository;
@@ -15,6 +16,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -28,11 +31,7 @@ public class BubbleService {
     private final LeafRepository leafRepository;
 
     public Long createRoot(@RequestBody RootCreateDTO rootCreateDTO) {
-        Root root = Root.builder()
-                .rootId(UUID.randomUUID().toString())
-                .rootName(rootCreateDTO.getRootName())
-                .build();
-
+        Root root = rootCreateDTO.toEntity();
         rootRepository.save(root);
         return root.getId();
     }
@@ -79,5 +78,15 @@ public class BubbleService {
 
         leafRepository.save(leaf);
         return leaf.getId();
+    }
+
+    public List<RootGetDto> getRoots(String userId) {
+        List<Root> roots = rootRepository.findByUserName(userId);
+        List<RootGetDto> rootGetDtos = new ArrayList<>();
+
+        for (Root root : roots) {
+            rootGetDtos.add(root.toGetDto());
+        }
+        return rootGetDtos;
     }
 }
